@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ingeniería de Sistemas de Electrónica Análoga: Análisis de Circuitos, Filtros Activos y Modelado de Semiconductores.">
+    <title>Analog Systems Engineering | High-Performance Circuit Design</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="nav-dots">
+        <div class="dot active" data-target="hero"></div>
+        <div class="dot" data-target="bjt"></div>
+        <div class="dot" data-target="jfet"></div>
+        <div class="dot" data-target="opamps"></div>
+        <div class="dot" data-target="integrated"></div>
+    </nav>
+
+    <!-- Hero: Precision Signal Integrity -->
+    <header class="hero" id="hero">
+        <div class="container hero-content">
+            <span class="hero-label">Semiconductor & Signal Integrity</span>
+            <h1 class="hero-title">Ingeniería de <span>Sistemas</span> Electrónicos</h1>
+            <p class="description">
+                Modelado matemático y despliegue de infraestructuras analógicas de alta precisión. Desde la conmutación
+                de estado sólido mediante BJT hasta el procesamiento de señales multicanal con amplificadores
+                operacionales de bajo ruido.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Phase 1: Semiconductor Switching (BJT) -->
+        <section id="bjt" class="section">
+            <div class="container reveal">
+                <span class="hero-label">01. Conmutación de Potencia</span>
+                <h2>Interruptor Crepuscular (BJT)</h2>
+                <p class="description">Desarrollo de un sistema de automatización lumínica basado en la respuesta de
+                    fotoresistencias (LDR) y la zona de saturación de transistores bipolares NPN.</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Modelado del Puente Rectificador</h3>
+                        <p style="font-size: 0.95rem; color: var(--lead-gray);">Conversión de AC a DC para alimentación
+                            de control. Análisis de etapa de filtrado capacitivo para reducción de rizado:</p>
+                        <div class="formula-overlay">
+                            <span>Vmax = √2 · Vefec</span>
+                            <p style="font-size: 0.75rem; margin-top: 0.5rem; opacity: 0.7;">Vmax = 1.414 · 120V =
+                                169.70V de pico rectificado.</p>
+                        </div>
+                        <ul style="list-style: none; font-size: 0.9rem;">
+                            <li style="margin-bottom: 0.8rem;">▹ **Regulación Zener**: Estabilización de carril de 5.1V
+                                para lógica sensible.</li>
+                            <li>▹ **Cálculo de Rz**: Determinación de resistencia limitadora para disipación térmica
+                                segura.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Lógica de Conmutación</h3>
+                        <p style="font-size: 0.95rem;">Uso del 2N3904 en emisor común. El sistema opera en modo "On/Off"
+                            mediante la variación de impedancia de la LDR en el divisor de tensión de base.</p>
+                        <div class="schematic-box" style="padding: 1.5rem; text-align: left;">
+                            <code style="color: var(--bronze); font-weight: bold;">
+                                [Netlist Excerpt]<br>
+                                Q1 2N3904 (C:Relay, B:LDR_Node, E:GND)<br>
+                                D6 1N4148 (Flyback Protection)<br>
+                                RL1 G5CLE-1-DC5V
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2/3: Signal Restoration (JFET) -->
+        <section id="jfet" class="section section-alt">
+            <div class="container reveal">
+                <span class="hero-label">02. Amplificación de Baja Señal</span>
+                <h2>Restauración Mediante JFET J201</h2>
+                <p class="description">Ingeniería de amplificación para señales débiles (300mV @ 1Khz) aprovechando la
+                    alta impedancia de entrada intrínseca de los transistores de efecto de campo.</p>
+
+                <div class="schematic-box">
+                    <svg viewBox="0 0 800 300" style="width: 100%; height: auto;">
+                        <!-- JFET Schematic Symbols (Simplified Representation) -->
+                        <line x1="100" y1="150" x2="300" y2="150" stroke="#CDC" stroke-width="40" opacity="0.1" />
+                        <!-- Components -->
+                        <rect x="150" y="50" width="20" height="60" fill="var(--copper)" />
+                        <text x="180" y="85" font-family="JetBrains Mono" font-size="12" font-weight="700">RD</text>
+
+                        <circle cx="400" cy="150" r="30" fill="none" stroke="var(--ink-dark)" stroke-width="2" />
+                        <line x1="400" y1="130" x2="400" y2="170" stroke="var(--ink-dark)" stroke-width="4" />
+                        <path d="M370 150 L395 150" stroke="var(--copper)" stroke-width="2"
+                            marker-end="url(#arrow-tech)" />
+
+                        <text x="440" y="155" font-family="JetBrains Mono" font-size="14" font-weight="800"
+                            fill="var(--bronze)">J201</text>
+
+                        <rect x="150" y="190" width="20" height="60" fill="var(--amber-circuit)" />
+                        <text x="180" y="225" font-family="JetBrains Mono" font-size="12" font-weight="700">RS</text>
+
+                        <!-- Formula Node -->
+                        <rect x="550" y="80" width="220" height="140" fill="#fdf2e9" rx="4" />
+                        <text x="570" y="115" font-family="JetBrains Mono" font-size="12" font-weight="700">GAIN
+                            EQUATION:</text>
+                        <text x="570" y="145" font-family="JetBrains Mono" font-size="16" fill="var(--terracotta)">Av =
+                            -Gm · RD</text>
+                        <text x="570" y="175" font-family="JetBrains Mono" font-size="10">Gm = ID / VGS</text>
+                        <text x="570" y="195" font-family="JetBrains Mono" font-size="10">IDSS = 16mA (Target)</text>
+                    </svg>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Modelado Transconductancia</h3>
+                        <p style="font-size: 0.95rem;">Análisis del punto de trabajo (Q-Point). Se determinó una
+                            corriente de drenaje de 3mA con una tensión de alimentación VCC de 20V, garantizando una
+                            respuesta lineal ante excursiones de pequeña señal.</p>
+                    </div>
+                    <div class="card" style="background-color: var(--ink-dark); color: white; border: none;">
+                        <h3 style="color: var(--copper);">Output Metrics</h3>
+                        <div class="spec-box"
+                            style="background: rgba(255,255,255,0.05); border-right-color: var(--copper);">
+                            <p style="color: var(--copper); font-weight: 800;">Zin >> 10 MΩ</p>
+                            <p style="font-size: 0.8rem; opacity: 0.7;">Impedancia de entrada ultra-alta para evitar el
+                                efecto de carga en etapas previas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 4: Audio Filters (Op-Amps) -->
+        <section id="opamps" class="section">
+            <div class="container reveal">
+                <span class="hero-label">03. Procesamiento Multibanda</span>
+                <h2>Filtros Activos Audiorítmicos</h2>
+                <p class="description">Implementación de un discriminador de frecuencias de 3 canales utilizando
+                    amplificadores operacionales LM324 en topologías de 2do orden.</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Canal A: Pasa Baja Sallen-Key</h3>
+                        <p style="font-size: 0.9rem;">Filtrado de frecuencias fundamentales de voz y bajos. Diseño de
+                            segundo orden con respuesta Butterworth para maximizar la planicidad en la banda de paso.
+                        </p>
+                        <div class="formula-overlay">
+                            <span>Fc1 = 1 / (2π · R · C)</span>
+                            <p style="font-size: 0.75rem; margin-top: 0.5rem;">Corte calculado: 159.15 Hz</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Canal B: Pasa Banda (MFB)</h3>
+                        <p style="font-size: 0.9rem;">Topología de **Realimentación Múltiple** para captura de medios.
+                            Configuración de banda estrecha optimizada mediante el factor de calidad Q.</p>
+                        <div class="tech-block" style="border-left-color: var(--amber-circuit);">
+                            <p style="font-size: 0.85rem;">La selección de componentes C3(0.01uF) y R11 define la
+                                selectividad del canal verde ante timbres específicos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Phase: Integrated Power Solution -->
+        <section id="integrated" class="section section-alt">
+            <div class="container reveal">
+                <span class="hero-label">04. Gestión de Energía</span>
+                <h2>Regulación Lineal Variable (LM317)</h2>
+                <p class="description">Diseño de la etapa de potencia y regulación final. Implementación de un carril de
+                    voltaje ajustable (1.25V a 15V) con protección contra cortocircuito.</p>
+
+                <div class="schematic-box">
+                    <h3>Análisis de Regulación LM317</h3>
+                    <div style="display: flex; gap: 4rem; flex-wrap: wrap; margin-top: 2rem;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <p style="font-size: 0.95rem;">Lógica de control mediante divisor resistivo en el terminal
+                                <b>ADJ</b>. Se modeló el comportamiento dinámico bajo carga de 100Ω.</p>
+                            <div class="tech-block" style="background: #fff; border-left-width: 8px;">
+                                <code style="display: block; margin-bottom: 0.5rem;">Vout = 1.25 * (1 + RV1/R1)</code>
+                                <p style="font-size: 0.8rem; color: var(--oxide);">Ajuste calculado para 15V: RV1 =
+                                    3.300 Ω</p>
+                            </div>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <h4 style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--bronze);">MATRIZ DE
+                                SIMULACIÓN (PROTEUS)</h4>
+                            <div
+                                style="height: 150px; border-left: 2px solid var(--lead-gray); border-bottom: 2px solid var(--lead-gray); position: relative; padding: 1rem;">
+                                <!-- Simple CSS Graph -->
+                                <div
+                                    style="position: absolute; bottom: 0; left: 10%; width: 15%; height: 30%; background: var(--copper);">
+                                </div>
+                                <div
+                                    style="position: absolute; bottom: 0; left: 30%; width: 15%; height: 55%; background: var(--copper); opacity: 0.7;">
+                                </div>
+                                <div
+                                    style="position: absolute; bottom: 0; left: 50%; width: 15%; height: 80%; background: var(--copper); opacity: 0.5;">
+                                </div>
+                                <div
+                                    style="position: absolute; bottom: 10%; left: 70%; font-size: 0.6rem; color: var(--lead-gray);">
+                                    Vout vs RV1 (%)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <h2 style="color: white; font-size: 1.8rem; margin-bottom: 1rem;">Precision Analog Engineering</h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Semiconductor Physics • Active Filter Design •
+                Power Integrity</p>
+            <p style="color: rgba(255,255,255,0.3); font-size: 0.7rem; margin-top: 3rem;">&copy; 2026 Portafolio de
+                Ingeniería Electrónica</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Engine
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const dots = document.querySelectorAll('.dot');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.dataset.target === entry.target.id) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal, section').forEach(el => observer.observe(el));
+
+        // Smooth Scroll
+        document.querySelectorAll('.dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const target = document.getElementById(dot.dataset.target);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

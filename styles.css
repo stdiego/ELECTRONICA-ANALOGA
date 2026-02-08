@@ -1,0 +1,217 @@
+:root {
+    --copper: #B87333;
+    --bronze: #8B4513;
+    --amber-circuit: #CD7F32;
+    --paper-analog: #FFFDF0;
+    --ink-dark: #2C3E50;
+    --lead-gray: #7F8C8D;
+    --oxide: #A04000;
+    --glass-matte: rgba(255, 253, 240, 0.85);
+    --transition-tech: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--paper-analog);
+    color: var(--ink-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+code,
+.netlist {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero Section - Industrial Electronics */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at top right, #fcf3cf 0%, #fffdf0 70%);
+    position: relative;
+    border-bottom: 8px solid var(--copper);
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(184, 115, 51, 0.1);
+    color: var(--bronze);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    border-left: 5px solid var(--copper);
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: 4.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--ink-dark);
+    margin-bottom: 2.5rem;
+}
+
+.hero-title span {
+    color: var(--copper);
+}
+
+/* Sections Architecture */
+.section {
+    padding: 12rem 0;
+    min-height: 100vh;
+}
+
+.section-alt {
+    background: white;
+}
+
+h2 {
+    font-size: 3.2rem;
+    margin-bottom: 2.5rem;
+    color: var(--bronze);
+}
+
+.description {
+    font-size: 1.2rem;
+    color: var(--lead-gray);
+    max-width: 850px;
+    margin-bottom: 5rem;
+}
+
+/* Technical Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+}
+
+.card {
+    background: white;
+    padding: 3.5rem;
+    border: 1px solid #eee;
+    transition: var(--transition-tech);
+    position: relative;
+    border-top: 4px solid var(--amber-circuit);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(184, 115, 51, 0.08);
+}
+
+.card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    color: var(--ink-dark);
+}
+
+/* Schematic Container */
+.schematic-box {
+    width: 100%;
+    background: #fafafa;
+    border: 1px dashed var(--lead-gray);
+    padding: 3rem;
+    margin: 4rem 0;
+    border-radius: 4px;
+    position: relative;
+    overflow-x: auto;
+}
+
+.schematic-box::after {
+    content: 'TECHNICAL SCHEMATIC [RAW DATA]';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 0.6rem;
+    color: var(--lead-gray);
+    letter-spacing: 2px;
+}
+
+/* Formula Block */
+.formula-overlay {
+    background: var(--paper-analog);
+    padding: 1.5rem;
+    border-left: 4px solid var(--copper);
+    margin: 2rem 0;
+}
+
+.formula-overlay span {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--oxide);
+}
+
+/* Navigation System */
+.nav-dots {
+    position: fixed;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: #ddd;
+    margin: 25px 0;
+    cursor: pointer;
+    transition: var(--transition-tech);
+    border-radius: 1px;
+}
+
+.dot.active {
+    background: var(--copper);
+    transform: rotate(45deg) scale(1.5);
+}
+
+/* Scroll Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    padding: 8rem 0;
+    background: var(--ink-dark);
+    color: white;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .nav-dots {
+        display: none;
+    }
+}
